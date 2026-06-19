@@ -1,0 +1,97 @@
+{
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/index/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/index/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/js/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/css/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/data/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index/index.html"
+    },
+    {
+      "source": "/css/:path*",
+      "destination": "/index/css/:path*"
+    },
+    {
+      "source": "/js/:path*",
+      "destination": "/index/js/:path*"
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "/index/data/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "/index/assets/:path*"
+    },
+    {
+      "source": "/manifest.json",
+      "destination": "/index/manifest.json"
+    },
+    {
+      "source": "/service-worker.js",
+      "destination": "/index/service-worker.js"
+    }
+  ]
+}

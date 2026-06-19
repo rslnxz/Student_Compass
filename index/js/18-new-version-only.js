@@ -11,6 +11,8 @@
     if (landing.classList.contains('on')) {
       document.body.setAttribute('data-current-page', 's-landing');
     }
+    document.body.classList.remove('sc-booting');
+    document.body.classList.add('sc-current-version-ready');
   }
 
   document.addEventListener('DOMContentLoaded', renderNewHomeOnly);
