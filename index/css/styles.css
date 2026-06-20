@@ -1,6 +1,18 @@
 /* ===== inline-style-1 ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;max-width:100vw}body{overflow-x:hidden;max-width:100vw}
+body.sc-booting #s-landing{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+body.sc-booting::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9990;
+  pointer-events:none;
+  background:#050914;
+}
 :root{
   --bg:#0c0f1a;--purple:#3b82f6;--gold2:#2563eb;
   --red:#4f46e5;--red2:#6366f1;
@@ -9517,4 +9529,33 @@ body.sc-reduce-motion *::after{
   .sc-saved-test-trend{
     grid-template-columns:1fr;
   }
+}
+
+/* Deployment boot lock: prevent any older static shell from flashing before the current home renderer runs. */
+body.sc-booting{
+  background:#050914!important;
+  overflow:hidden!important;
+}
+body.sc-booting #app,
+body.sc-booting .pro-ambient-compass,
+body.sc-booting header,
+body.sc-booting .drawer,
+body.sc-booting .drawer-overlay,
+body.sc-booting #install-banner{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body.sc-booting::after{
+  content:"Student Compass";
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483647!important;
+  display:grid!important;
+  place-items:center!important;
+  color:#f8fbff!important;
+  background:#050914!important;
+  font:800 20px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  letter-spacing:.02em!important;
+  pointer-events:none!important;
 }
